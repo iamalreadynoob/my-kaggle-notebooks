@@ -1,0 +1,73 @@
+[project]
+name="my_kaggle_notebooks"
+version="1.0.0"
+description="Python Notebooks"
+readme="README.md"
+requires-python=">= 3.12"
+keywords = ["ai", "data science"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+authors=[
+    {name="iamalreadynoob", email="sadikefe69@gmail.com"}
+]
+dependencies = [
+    "catboost>=1.2.10",
+    "hyperopt>=0.3.0",
+    "imbalanced-learn>=0.14.2",
+    "ipykernel>=7.4.0",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+    "shap>=0.54.1",
+    "xgboost>=3.4.1",
+]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+exclude = [
+    ".env",
+    ".gitignore",
+    "requirements.txt",
+    "uv.lock",
+    ".claude/skills",
+    "docs"
+]
+
+[tool.ruff.lint]
+select = [
+    "F",   # pyflakes
+    "E",   # pycodestyle
+    "W",   # whitespace and newlines
+    "I",   # isort
+]
+fixable = ["ALL"]
+ignore = [
+    "E501",  # line too long: the formatter wraps code; long strings/comments are fine
+]
+allowed-confusables = ["ı"]
+
+[tool.ruff.lint.per-file-ignores]
+# The Initialization cell imports modules before later cells use them.
+"*.ipynb" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = 88
+
+[dependency-groups]
+dev = [
+    "kaggle>=2.2.5",
+    "questionary>=2.1.1",
+    "ruamel-yaml>=0.19.1",
+    "ruff>=0.17.6",
+]

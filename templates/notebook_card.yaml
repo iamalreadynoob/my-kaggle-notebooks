@@ -1,0 +1,36 @@
+# Notebook card
+#
+# Copy this file into the notebook's folder and fill it in.
+# - Quote version numbers ("2.10.0"). Unquoted, YAML reads 2.10 as the float 2.1.
+# - Write dates as YYYY-MM-DD.
+# - Use null for values you do not have yet.
+# - When you add a new version, add it under both `versions` and `environment`
+#   with the same key (v2, v3, ...).
+
+title: ""
+description: ""
+task: ""              # classification | regression | clustering | nlp | computer-vision | time-series | eda | other
+status: in-progress   # in-progress | completed | abandoned
+tags: []
+
+dataset:
+  name: ""
+  author: ""
+  url: ""
+
+versions:
+  v1:
+    created_at: null         # YYYY-MM-DD
+    completed_at: null       # YYYY-MM-DD
+    kaggle_share_link: null
+    notes: ""                # what changed in this version
+    results:                 # one entry per metric; copy the block to add more
+      - metric_name: null    # e.g. accuracy, f1, roc_auc, rmse, public_lb, private_lb
+        score: null
+
+environment:
+  v1:
+    python: ""               # e.g. "3.12"
+    accelerator: none        # none | gpu-t4x2 | gpu-p100 | tpu-v3-8
+    packages:
+      pandas: ""             # module_name: "version"
